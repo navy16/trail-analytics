@@ -18,3 +18,7 @@ venv/
 # OS
 .DS_Store
 *.swp
+
+# Environment variables
+.env
+.env.local
