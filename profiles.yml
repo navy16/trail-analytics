@@ -1,0 +1,12 @@
+trail_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: sqlite
+      database: trail_analytics
+      schema: main
+      db_path: ./data/trail_analytics.db
+      schemas_and_paths:
+        main: ./data/trail_analytics.db
+      schema_directory: ./data
+      threads: 1
