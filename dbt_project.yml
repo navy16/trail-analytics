@@ -7,7 +7,6 @@ profile: 'trail_analytics'
 model-paths: ["models"]
 analysis-paths: ["analyses"]
 test-paths: ["tests"]
-data-paths: ["data"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
 
