@@ -22,3 +22,8 @@ venv/
 # Environment variables
 .env
 .env.local
+# Trailboard (généré, contient tes données)
+web/data/dashboard.js
+.pytest_cache/
+imports/strava_grade_profile.csv
+node_modules/
