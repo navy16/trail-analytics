@@ -35,3 +35,13 @@ python -m trailboard serve           # build + http://localhost:8000
 - Tests : `pytest tests_py` et `node --test tests_js/planner.test.js`.
 
 Structure : `trailboard/` (analyses Python) · `web/` (UI statique, `js/planner.js` = moteur de course) · `models/` (dbt, inchangé).
+
+## trailpacer (prototype)
+
+```bash
+pip install -r requirements-trailpacer.txt
+python -m pytest tests
+python -m trailpacer plan parcours.gpx --start 2026-10-02T17:30:00+02:00 --flat-pace 5:30 --vam 800 --temp 14
+```
+
+Voir `ROADMAP.md`.
