@@ -36,7 +36,7 @@ def grade_bins(distance, altitude, time_s, window_m=50):
 
 
 def main():
-    load_dotenv()
+    load_dotenv(override=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=80, help="nb max d'activités à traiter")
     args = ap.parse_args()

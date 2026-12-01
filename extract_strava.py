@@ -5,7 +5,7 @@ from datetime import datetime
 from dotenv import load_dotenv
 
 # Charger les variables d'environnement
-load_dotenv()
+load_dotenv(override=True)
 
 STRAVA_ACCESS_TOKEN = os.getenv('STRAVA_ACCESS_TOKEN')
 STRAVA_CLIENT_ID = os.getenv('STRAVA_CLIENT_ID')

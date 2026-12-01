@@ -11,7 +11,7 @@ import pandas as pd
 import requests
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 HDR = {"Authorization": f"Bearer {os.getenv('STRAVA_ACCESS_TOKEN')}"}
 KEYS = "time,distance,altitude,velocity_smooth,grade_smooth,heartrate,cadence,temp,latlng,moving"
 
