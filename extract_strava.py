@@ -4,28 +4,22 @@ import pandas as pd
 from datetime import datetime
 from dotenv import load_dotenv
 
+from refresh_token import renouveler_jetons
+
 # Charger les variables d'environnement
 load_dotenv(override=True)
-
-STRAVA_ACCESS_TOKEN = os.getenv('STRAVA_ACCESS_TOKEN')
-STRAVA_CLIENT_ID = os.getenv('STRAVA_CLIENT_ID')
-STRAVA_CLIENT_SECRET = os.getenv('STRAVA_CLIENT_SECRET')
 
 STRAVA_API_URL = "https://www.strava.com/api/v3"
 ACTIVITIES_ENDPOINT = f"{STRAVA_API_URL}/athlete/activities"
 
-# Headers pour l'authentification
-headers = {
-    "Authorization": f"Bearer {STRAVA_ACCESS_TOKEN}"
-}
-
-def fetch_activities(per_page=200, page=1):
-    """Récupère les activités de Strava"""
+def fetch_activities(access_token, per_page=200, page=1):
+    """Récupère les activités de Strava avec le jeton d'accès donné"""
     params = {
         "per_page": per_page,
         "page": page
     }
-    
+    headers = {"Authorization": f"Bearer {access_token}"}
+
     response = requests.get(ACTIVITIES_ENDPOINT, headers=headers, params=params)
     
     if response.status_code == 200:
@@ -63,13 +57,16 @@ def parse_activities(activities):
 
 def main():
     print("🏃 Extraction des activités Strava...")
-    
+
+    # Renouvelle le jeton d'accès (valable 6 h) avant tout appel à l'API
+    access_token = renouveler_jetons()["access_token"]
+
     # Récupère toutes les activités (pagination)
     all_activities = []
     page = 1
-    
+
     while True:
-        activities = fetch_activities(page=page)
+        activities = fetch_activities(access_token, page=page)
         if not activities:
             break
         all_activities.extend(activities)
