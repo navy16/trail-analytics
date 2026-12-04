@@ -1,0 +1,17 @@
+models:
+  - name: int_activities_enriched
+    description: "Activités Strava avec début de semaine et km-effort"
+    columns:
+      - name: activity_id
+        description: "Identifiant unique de l'activité"
+        data_tests:
+          - unique
+          - not_null
+  - name: mart_weekly_load
+    description: "Sommes des km, du dénivelé et des km-effort par semaine"
+    columns:
+      - name: week_start
+        description: "Semaine des activités"
+        data_tests:
+          - unique
+          - not_null
