@@ -36,7 +36,6 @@ node --test tests_js/planner.test.js                            # moteur de cour
 ```
 
 - Flux : `loaders.py` (CSV Strava + imports RunMotion Coach CSV/GPX/TCX déposés dans `imports/runmotion/`) → `metrics.py` / `profile.py` / `model.py` → `build.py` écrit `web/data/dashboard.js` → l'UI statique de `web/` le charge.
-- Seuils et repères modifiables dans `trailboard/config.py` ; leurs définitions sont affichées dans l'onglet « Méthodologie » de l'UI.
 
 ## trailpacer
 
@@ -57,7 +56,7 @@ Chaîne : `gpx.py` (lecture + rééchantillonnage grille 20 m) → `terrain.py` 
 
 ## Objectif et manière de travailler
 - Yvan apprend : analytics engineering (dbt) et agents IA. Explique chaque changement en français simple et définis tout terme technique nouveau.
-Direction : trailpacer/ est le laboratoire (maths + modèle). L'ancien code trailboard/web est archivé dans le tag git archive-trailboard.
+- Direction : trailpacer/ est le laboratoire (maths + modèle). L'ancien code trailboard/web est archivé dans le tag git archive-trailboard.
 - Les données Strava (`seeds/`, `imports/`) contiennent des données personnelles : ne jamais les copier dans un commit ou un message.
 - Ne jamais lire, afficher ou modifier `.env`. Ne jamais afficher un jeton ou un secret.
 - Ne jamais lancer `git commit` ni `git push` : c'est Yvan qui commite.
