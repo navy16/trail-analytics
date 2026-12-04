@@ -85,7 +85,7 @@ def main():
     print(f"📊 {len(df)} activités trail/run filtrées")
     
     # Sauvegarde en CSV
-    output_path = os.path.join(os.path.dirname(__file__), 'seeds', 'strava_activities.csv')
+    output_path = os.path.join(os.path.dirname(__file__), 'dbt', 'seeds', 'strava_activities.csv')
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     
     df.to_csv(output_path, index=False)

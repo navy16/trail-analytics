@@ -5,14 +5,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Projet perso (en français : code, commentaires, commits, README) autour des données Strava d'un trailer. Trois couches partagent les mêmes données :
 
 1. **Pipeline de données** : scripts d'extraction Strava + projet dbt (SQLite).
-2. **`trailboard/` + `web/`** : dashboard local (profil forces/faiblesses, charge CTL/ATL/TSB, planificateur de course).
-3. **`trailpacer/`** : prototype GPX → temps de passage (voir `ROADMAP.md` pour la direction produit et l'état des phases).
+2. **`trailpacer/`** : prototype GPX → temps de passage (voir `ROADMAP.md` pour la direction produit et l'état des phases).
 
 ## Données Strava (point d'entrée de tout)
 
 ```powershell
 python refresh_token.py        # access token Strava = 6 h ; réécrit .env (ACCESS + REFRESH token)
-python extract_strava.py       # écrit seeds/strava_activities.csv (source unique pour dbt ET trailboard)
+python extract_strava.py   # écrit dbt/seeds/strava_activities.csv (source unique pour dbt)
 python extract_strava_streams.py --limit 80   # streams pour la descente précise (par lots : limite API)
 python extract_streams.py --min-km 15 --limit 50   # streams seconde par seconde -> data/streams/<id>.csv
 ```
@@ -32,14 +31,11 @@ dbt debug
 ## Trailboard
 
 ```powershell
-python -m trailboard serve [--port 8000] [--as-of 2026-07-12]   # build + http://localhost:8000
-python -m trailboard build                                      # seulement web/data/dashboard.js
 pytest tests_py                                                 # tests Python
 node --test tests_js/planner.test.js                            # moteur de course JS
 ```
 
 - Flux : `loaders.py` (CSV Strava + imports RunMotion Coach CSV/GPX/TCX déposés dans `imports/runmotion/`) → `metrics.py` / `profile.py` / `model.py` → `build.py` écrit `web/data/dashboard.js` → l'UI statique de `web/` le charge.
-- Le planificateur de course existe **deux fois** : en Python (`trailboard/model.py`) et en JS (`web/js/planner.js`, testé par `tests_js`). Toute modification de la logique doit rester cohérente entre les deux.
 - Seuils et repères modifiables dans `trailboard/config.py` ; leurs définitions sont affichées dans l'onglet « Méthodologie » de l'UI.
 
 ## trailpacer
@@ -56,12 +52,12 @@ Chaîne : `gpx.py` (lecture + rééchantillonnage grille 20 m) → `terrain.py` 
 ## Pièges
 
 - `tests/` est à la fois le `test-paths` de dbt et le dossier des tests trailpacer ; les tests Trailboard sont dans `tests_py/`.
-- Dépendances séparées : `requirements.txt` (trailboard + dbt-sqlite) et `requirements-trailpacer.txt` (numpy/pandas/scipy).
+- Dépendances séparées : `requirements.txt` (dbt-sqlite) et `requirements-trailpacer.txt` (numpy/pandas/scipy).
 - Branches : le travail se fait sur `trailpacer` ; seuls les commits fusionnés dans `main` comptent sur le profil GitHub.
 
 ## Objectif et manière de travailler
 - Yvan apprend : analytics engineering (dbt) et agents IA. Explique chaque changement en français simple et définis tout terme technique nouveau.
-- Direction : `trailpacer/` est le laboratoire (maths + modèle). `trailboard/` et `web/` sont une référence de comparaison : ne pas les modifier sans demande.
+Direction : trailpacer/ est le laboratoire (maths + modèle). L'ancien code trailboard/web est archivé dans le tag git archive-trailboard.
 - Les données Strava (`seeds/`, `imports/`) contiennent des données personnelles : ne jamais les copier dans un commit ou un message.
 - Ne jamais lire, afficher ou modifier `.env`. Ne jamais afficher un jeton ou un secret.
 - Ne jamais lancer `git commit` ni `git push` : c'est Yvan qui commite.
