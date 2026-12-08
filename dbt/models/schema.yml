@@ -27,3 +27,9 @@ models:
         data_tests:
           - unique
           - not_null
+  - name: mart_fitness_load
+    columns:
+      - name: day
+        data_tests:
+          - unique
+          - not_null
